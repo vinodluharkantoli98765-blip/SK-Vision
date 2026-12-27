@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"></head><body>
+<script>
+// Loads index.html with lighter settings. The original file is not changed.
+var x = new XMLHttpRequest();
+x.open('GET', 'index.html', false);
+x.send();
+var s = x.responseText;
+s = s.replace('width: {ideal: 1280}, height: {ideal: 720}', 'width: {ideal: 640}, height: {ideal: 480}')
+     .replace('numHands: 2,', 'numHands: 1,')
+     .replace('const DPR = Math.min(devicePixelRatio || 1, 2);', 'const DPR = 1;')
+     .replace('antialias: true', 'antialias: false');
+document.write(x.status === 200 ? s : 'index.html nahi mili. fast.html ko SK-Vision repository mein daalein.');
+</script>
+</body></html>
